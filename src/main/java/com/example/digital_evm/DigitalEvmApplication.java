@@ -16,6 +16,7 @@ public class DigitalEvmApplication {
 		 SpringApplication.run(DigitalEvmApplication.class, args);
 	}
 
+	//BEAN for transaction feature
 	@Bean
 	public PlatformTransactionManager function(MongoDatabaseFactory dbfactory){
 		 return new MongoTransactionManager(dbfactory);
