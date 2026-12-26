@@ -3,6 +3,7 @@ package com.example.digital_evm.Service;
 import com.example.digital_evm.Entity.Voter;
 import com.example.digital_evm.Exceptions.InvalidRequestException;
 import com.example.digital_evm.Repository.VoterRepository;
+import com.example.digital_evm.RequestClasses.VoterRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -23,13 +24,20 @@ public class VoterService {
 
     //Method for signup (which helps the voter to register himself)
     @Transactional
-    public void createVoter(Voter voter){
+    public void createVoter(VoterRequest request){ //FOR SIGNUP API
+
+        Voter voter = new Voter(); //Create object of main Entity in DB
+
+        //Now set all details of Voter Entity from input Request DTO
+        voter.setName(request.getName());
+        voter.setAge(request.getAge());
+        voter.setGender(request.getGender());
+        voter.setAdharNumber(request.getAdharNumber());
         //to encrpyt the password
-        voter.setPassword(passwordEncoder.encode(voter.getPassword()));
+        voter.setPassword(passwordEncoder.encode(request.getPassword()));
+
         //to set the role of the entry
-        if(voter.getRoles().isEmpty()){
-            voter.setRoles(Arrays.asList("VOTER"));
-        }
+        voter.setRoles(Arrays.asList("VOTER"));
         voterRepository.save(voter);
     }
 

@@ -23,33 +23,7 @@ public class VoterController {
     @Autowired
     private VoterService voterService;
 
-    @Autowired
-    private AuthenticationManager authenticationManager;
-
-    @Autowired
-    private UserDetailsServiceImpl userDetailsService;
-
-    @Autowired
-    private JwtUtil jwtUtil;
-
-    @PostMapping("/signup") //PUBLIC API
-    public ResponseEntity<?> signUp(@Valid @RequestBody Voter voter){
-        voterService.createVoter(voter);
-        return new ResponseEntity<>("VOTER SUCESSFULLY REGISTERED",HttpStatus.CREATED);
-    }
-
-    @PostMapping("/login") //PUBLIC API
-    public ResponseEntity<?> login(@RequestBody Voter voter){
-        String adhrString = voter.getAdharNumber();
-        String password = voter.getPassword();
-        authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(adhrString,password));
-
-        UserDetails userDetails = userDetailsService.loadUserByUsername(adhrString);
-
-        String token = jwtUtil.generateToken(userDetails); //JWT Token generator
-        return new ResponseEntity<>(token,HttpStatus.OK);
-    }
-
+    //Main api for vote cast to any specific Party
     @PostMapping("/cast-vote/{partyName}") //AUTHENTICATED API
     public ResponseEntity<?> castVote(@PathVariable String partyName){
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
