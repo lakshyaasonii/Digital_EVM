@@ -3,7 +3,7 @@ package com.example.digital_evm.Service;
 import com.example.digital_evm.Entity.Voter;
 import com.example.digital_evm.Exceptions.InvalidRequestException;
 import com.example.digital_evm.Repository.VoterRepository;
-import com.example.digital_evm.RequestClasses.VoterRequest;
+import com.example.digital_evm.DTO.VoterRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;

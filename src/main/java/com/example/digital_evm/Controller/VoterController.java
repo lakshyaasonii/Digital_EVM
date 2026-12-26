@@ -4,6 +4,7 @@ import com.example.digital_evm.Entity.Voter;
 import com.example.digital_evm.Service.UserDetailsServiceImpl;
 import com.example.digital_evm.Service.VoterService;
 import com.example.digital_evm.Utils.JwtUtil;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -19,6 +20,7 @@ import java.security.Principal;
 
 @RestController
 @RequestMapping("/voter")
+@Tag(name = "Authenticated APIs for voters" , description = "All business logic APIs")
 public class VoterController {
     @Autowired
     private VoterService voterService;

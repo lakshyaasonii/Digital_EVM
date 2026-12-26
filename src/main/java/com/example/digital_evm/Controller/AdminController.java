@@ -1,6 +1,7 @@
 package com.example.digital_evm.Controller;
 
 import com.example.digital_evm.Service.VoterService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -9,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/admin")
+@Tag(name = "Admin APIs", description = "API for admin to check vote count and vote earned by any party")
 public class AdminController {
     @Autowired
     private VoterService voterService;

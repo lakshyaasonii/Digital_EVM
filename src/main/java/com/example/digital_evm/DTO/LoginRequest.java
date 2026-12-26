@@ -1,4 +1,4 @@
-package com.example.digital_evm.RequestClasses;
+package com.example.digital_evm.DTO;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;

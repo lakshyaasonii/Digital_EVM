@@ -1,11 +1,11 @@
 package com.example.digital_evm.Controller;
 
-import com.example.digital_evm.Entity.Voter;
-import com.example.digital_evm.RequestClasses.LoginRequest;
-import com.example.digital_evm.RequestClasses.VoterRequest;
+import com.example.digital_evm.DTO.LoginRequest;
+import com.example.digital_evm.DTO.VoterRequest;
 import com.example.digital_evm.Service.UserDetailsServiceImpl;
 import com.example.digital_evm.Service.VoterService;
 import com.example.digital_evm.Utils.JwtUtil;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/Auth")
+@Tag(name = "Unauthenticated APIs", description = "API for Login and signup")
 public class AuthController {
 
     @Autowired
