@@ -1,6 +1,8 @@
 package com.example.digital_evm.Controller;
 
+import com.example.digital_evm.DTO.GeminiRequest;
 import com.example.digital_evm.Entity.Voter;
+import com.example.digital_evm.Service.GeminiService;
 import com.example.digital_evm.Service.UserDetailsServiceImpl;
 import com.example.digital_evm.Service.VoterService;
 import com.example.digital_evm.Utils.JwtUtil;
@@ -44,7 +46,7 @@ public class VoterController {
     }
 
     //for user to reset their password
-    @PutMapping("/resest-password")//AUTHENTICATED API
+    @PutMapping("/reset-password")//AUTHENTICATED API
     public ResponseEntity<?> resetPasswordofVoter(@RequestBody Voter voter){
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication(); //details of authenticated user
         voterService.resetPassword(authentication.getName(),voter.getPassword());

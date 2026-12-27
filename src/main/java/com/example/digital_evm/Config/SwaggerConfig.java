@@ -22,6 +22,7 @@ public class SwaggerConfig {
                         .title("Digital_EVM APIs")
                         .description("Developed By LAKSHYA SONI"))
                 .tags(List.of(
+                        new Tag().name("Gemini API key"),
                         new Tag().name("Unauthenticated APIs"),
                         new Tag().name("Authenticated APIs for voters"),
                         new Tag().name("Admin APIs")
