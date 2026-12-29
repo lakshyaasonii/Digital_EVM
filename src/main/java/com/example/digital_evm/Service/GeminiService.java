@@ -32,7 +32,6 @@ public class GeminiService {
         body.setModel(model);
         body.setInput(msg);
         HttpEntity<GeminiRequest> entity = new HttpEntity<>(body,headers);
-
         GeminiResponse response = restTemplate.postForObject(apiUrl,entity, GeminiResponse.class);
         return response;
     }

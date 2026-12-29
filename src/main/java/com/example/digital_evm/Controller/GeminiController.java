@@ -1,6 +1,7 @@
 package com.example.digital_evm.Controller;
 
 import com.example.digital_evm.DTO.GeminiRequest;
+import com.example.digital_evm.DTO.GeminiResponse;
 import com.example.digital_evm.Service.GeminiService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,6 +21,8 @@ public class GeminiController {
 
     @PostMapping("/ask")
     public ResponseEntity<?> ask(@RequestBody GeminiRequest request){
-        return new ResponseEntity<>(geminiService.askGemini(request.getInput()), HttpStatus.OK);
+        GeminiResponse response = geminiService.askGemini(request.getInput());
+        String reply = response.getSteps().get(1).getContent().get(0).getText();
+        return new ResponseEntity<>(reply,HttpStatus.OK);
     }
 }
