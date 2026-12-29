@@ -33,6 +33,9 @@ public class GeminiService {
         body.setInput(msg);
         HttpEntity<GeminiRequest> entity = new HttpEntity<>(body,headers);
         GeminiResponse response = restTemplate.postForObject(apiUrl,entity, GeminiResponse.class);
+        if(response == null){
+            throw new IllegalStateException("Gemini API sends Null response!!");
+        }
         return response;
     }
 }

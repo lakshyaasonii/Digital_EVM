@@ -1,11 +1,15 @@
 package com.example.digital_evm.Exceptions;
 
+import org.apache.coyote.Response;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.client.ResourceAccessException;
+import org.springframework.web.client.RestClientException;
+import org.springframework.web.client.RestClientResponseException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -29,6 +33,24 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(errorMessage,HttpStatus.BAD_REQUEST);
     }
 
+    //Exception handler for API null response(whenever external Gemini sends null response
+    @ExceptionHandler(IllegalStateException.class)
+    public ResponseEntity<?> handleIllegalStateException(IllegalStateException e){
+        return new ResponseEntity<>(e.getMessage(),HttpStatus.BAD_GATEWAY); //502
+    }
+
+    //Whenever the GEMINI API service is unavailabale
+    @ExceptionHandler(RestClientResponseException.class)
+    public ResponseEntity<?> handleRestClientResponseException(RestClientResponseException e){
+        return new ResponseEntity<>(e.getResponseBodyAsString(),e.getStatusCode()); //send status code comes from the gemini server
+    }
+
+    //Whenever request for the gemini server failed due to network issue
+    @ExceptionHandler(ResourceAccessException.class)
+    public ResponseEntity<?> handleResourceAccessException(ResourceAccessException e){
+        return new ResponseEntity<>("FAILED TO CONNECT WITH GEMINI API" + e.getMessage(),HttpStatus.GATEWAY_TIMEOUT);//504
+    }
+    
     //Generic Exception Handler
     @ExceptionHandler(Exception.class)
     public ResponseEntity<?> ExceptionHandler(Exception e){
