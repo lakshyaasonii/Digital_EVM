@@ -4,6 +4,7 @@ import org.apache.coyote.Response;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -50,7 +51,13 @@ public class GlobalExceptionHandler {
     public ResponseEntity<?> handleResourceAccessException(ResourceAccessException e){
         return new ResponseEntity<>("FAILED TO CONNECT WITH GEMINI API" + e.getMessage(),HttpStatus.GATEWAY_TIMEOUT);//504
     }
-    
+
+    //Username not found exception handler
+    @ExceptionHandler(UsernameNotFoundException.class)
+    public ResponseEntity<?> handleUserNotFoundException(UsernameNotFoundException e){
+        return new ResponseEntity<>(e.getMessage(),HttpStatus.BAD_REQUEST);
+    }
+
     //Generic Exception Handler
     @ExceptionHandler(Exception.class)
     public ResponseEntity<?> ExceptionHandler(Exception e){
